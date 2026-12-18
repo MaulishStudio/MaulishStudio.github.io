@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact MaulishStudio support for Bubble Magician's Journey on Android and iOS.">
+  <meta name="theme-color" content="#191722">
+  <title>Support — Bubble Magician's Journey | MaulishStudio</title>
+  <link rel="icon" type="image/jpeg" href="../assets/icon.jpg">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Breadcrumb">
+    <a class="back-link" href="../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      <span>Bubble Magician's Journey</span>
+    </a>
+  </nav>
+
+  <main class="support-main">
+    <section class="support-card" aria-labelledby="contact-heading">
+      <h1 id="contact-heading" class="support-title">Contact us</h1>
+
+      <div class="support-context">
+        <span class="context-item">
+          <img class="context-icon" src="../assets/icon.jpg" alt="" width="30" height="30">
+          <span>Bubble Magician's Journey</span>
+        </span>
+        <span class="context-item">
+          <svg class="context-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span>Android &amp; iOS</span>
+        </span>
+      </div>
+
+      <form id="support-form" class="support-form">
+        <div class="field">
+          <label for="email">Your email address<span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="Enter your email address"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="version">Version of the game<span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="version"
+            name="version"
+            type="text"
+            placeholder="Displayed on the title screen"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="device">Brand and model of your device<span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="device"
+            name="device"
+            type="text"
+            placeholder="For example: Samsung Galaxy S24 or iPhone 15"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="platform">Your platform<span class="req" aria-hidden="true">*</span></label>
+          <select id="platform" name="platform" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Android">Android</option>
+            <option value="iOS">iOS</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="osVersion">OS Version<span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="osVersion"
+            name="osVersion"
+            type="text"
+            placeholder="For example: Android 14 or iOS 18.2"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="problem">Describe your problem here<span class="req" aria-hidden="true">*</span></label>
+          <textarea
+            id="problem"
+            name="problem"
+            rows="6"
+            placeholder="How can we help you?"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-footer">
+          <p class="required-note">Asterisks (*) indicate required fields</p>
+          <button id="submit-btn" class="btn-submit" type="submit">Submit</button>
+        </div>
+      </form>
+
+      <div id="status-panel" class="status-panel" role="status" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>MaulishStudio · Bubble Magician's Journey</span>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="../">Game Page</a>
+      <a href="../#privacy-policy">Privacy Policy</a>
+    </nav>
+  </footer>
+
+  <script>
+    // Google Form backend configuration.
+    // Submits silently to Google Forms using mode: "no-cors".
+    const GOOGLE_FORM_CONFIG = {
+      enabled: true,
+      formResponseUrl: "https://docs.google.com/forms/d/e/1FAIpQLScoBXHv3cfyQ49tuGGwzP2BC433rkjeAz7zHeE_ZTtZl_rnGg/formResponse",
+      fields: {
+        email: "entry.2034710394",
+        version: "entry.841981756",
+        device: "entry.756874613",
+        platform: "entry.141588356",
+        osVersion: "entry.1333024612",
+        problem: "entry.1927952489"
+      },
+      fallbackEmail: "maulish.studio@proton.me"
+    };
+
+    const form = document.getElementById("support-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusPanel = document.getElementById("status-panel");
+
+    function getFormValues() {
+      return {
+        email: form.elements.email.value.trim(),
+        version: form.elements.version.value.trim(),
+        device: form.elements.device.value.trim(),
+        platform: form.elements.platform.value,
+        osVersion: form.elements.osVersion.value.trim(),
+        problem: form.elements.problem.value.trim()
+      };
+    }
+
+    function formatSupportMessage(values) {
+      return [
+        "Game: Bubble Magician's Journey",
+        "Email: " + values.email,
+        "Game Version: " + values.version,
+        "Device: " + values.device,
+        "Platform: " + values.platform,
+        "OS Version: " + values.osVersion,
+        "",
+        "Problem Description:",
+        values.problem
+      ].join("\n");
+    }
+
+    function buildMailtoUrl(values) {
+      const subject = "Support: Bubble Magician's Journey (" + values.platform + " " + values.version + ")";
+      const body = formatSupportMessage(values);
+      return (
+        "mailto:" +
+        GOOGLE_FORM_CONFIG.fallbackEmail +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body)
+      );
+    }
+
+    function isGoogleFormReady() {
+      if (!GOOGLE_FORM_CONFIG.enabled || !GOOGLE_FORM_CONFIG.formResponseUrl) {
+        return false;
+      }
+      const f = GOOGLE_FORM_CONFIG.fields;
+      return Boolean(f.email && f.version && f.device && f.platform && f.osVersion && f.problem);
+    }
+
+    function createActionLink(label, href, className) {
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.textContent = label;
+      return link;
+    }
+
+    function createActionButton(label, className, onClick) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = className;
+      btn.textContent = label;
+      btn.addEventListener("click", onClick);
+      return btn;
+    }
+
+    function showStatus(variant, titleText, bodyText, actions) {
+      statusPanel.className = "status-panel status-panel--" + variant;
+      statusPanel.replaceChildren();
+
+      const title = document.createElement("p");
+      title.className = "status-title";
+      title.textContent = titleText;
+
+      const body = document.createElement("p");
+      body.className = "status-text";
+      body.textContent = bodyText;
+
+      statusPanel.append(title, body);
+
+      if (actions && actions.length > 0) {
+        const actionRow = document.createElement("div");
+        actionRow.className = "status-actions";
+        for (const el of actions) {
+          actionRow.append(el);
+        }
+        statusPanel.append(actionRow);
+      }
+
+      statusPanel.hidden = false;
+      statusPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function createCopyButton(values) {
+      const btn = createActionButton("Copy Details", "btn-secondary", async () => {
+        try {
+          await navigator.clipboard.writeText(formatSupportMessage(values));
+          btn.textContent = "Copied";
+          window.setTimeout(() => {
+            btn.textContent = "Copy Details";
+          }, 2200);
+        } catch {
+          btn.textContent = "Copy failed";
+        }
+      });
+      return btn;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      const values = getFormValues();
+      const mailtoUrl = buildMailtoUrl(values);
+
+      if (!isGoogleFormReady()) {
+        showStatus(
+          "warning",
+          "Direct form submission is not connected yet",
+          "Your details are ready below. Open them in your email app or copy them to send to " +
+            GOOGLE_FORM_CONFIG.fallbackEmail +
+            ".",
+          [
+            createActionLink("Send via Email", mailtoUrl, "btn-primary-link"),
+            createCopyButton(values)
+          ]
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+
+      try {
+        const payload = new URLSearchParams();
+        payload.append(GOOGLE_FORM_CONFIG.fields.email, values.email);
+        payload.append(GOOGLE_FORM_CONFIG.fields.version, values.version);
+        payload.append(GOOGLE_FORM_CONFIG.fields.device, values.device);
+        payload.append(GOOGLE_FORM_CONFIG.fields.platform, values.platform);
+        payload.append(GOOGLE_FORM_CONFIG.fields.osVersion, values.osVersion);
+        payload.append(GOOGLE_FORM_CONFIG.fields.problem, values.problem);
+
+        await fetch(GOOGLE_FORM_CONFIG.formResponseUrl, {
+          method: "POST",
+          mode: "no-cors",
+          body: payload
+        });
+
+        form.reset();
+        form.hidden = true;
+
+        showStatus(
+          "success",
+          "Request submitted",
+          "Thanks for reaching out about Bubble Magician's Journey. We have received your message and will reply to " +
+            values.email +
+            " as soon as we can.",
+          [
+            createActionButton("Send another message", "btn-secondary", () => {
+              form.hidden = false;
+              statusPanel.hidden = true;
+              form.elements.email.focus();
+            }),
+            createActionLink("Back to game page", "../", "btn-primary-link")
+          ]
+        );
+      } catch {
+        showStatus(
+          "error",
+          "Could not submit your request",
+          "Please check your connection and try again, or send your details directly to " +
+            GOOGLE_FORM_CONFIG.fallbackEmail +
+            ".",
+          [
+            createActionLink("Send via Email", mailtoUrl, "btn-primary-link"),
+            createCopyButton(values)
+          ]
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
+    });
+  </script>
+</body>
+</html>
