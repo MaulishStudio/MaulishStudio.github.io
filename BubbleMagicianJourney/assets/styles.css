@@ -92,6 +92,12 @@ img {
 
 /* ---------- Hero / Game Install Panel ---------- */
 
+.game-home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .hero {
   position: relative;
   min-height: clamp(29rem, 68vh, 42rem);
@@ -101,6 +107,13 @@ img {
   overflow: hidden;
   background: var(--bg);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hero--full {
+  flex: 1 0 auto;
+  min-height: clamp(32rem, calc(100vh - 4.25rem), 56rem);
+  justify-content: center;
+  border-bottom: 0;
 }
 
 .hero::before {
@@ -343,6 +356,10 @@ img {
   padding: clamp(2.25rem, 5vw, 3.5rem) clamp(1rem, 3.5vw, 2rem) 2rem;
 }
 
+.page-main--subpage {
+  padding-top: 1.75rem;
+}
+
 .policy-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -367,6 +384,7 @@ img {
   color: var(--rose-ray);
 }
 
+.policy-card h1,
 .policy-card h2 {
   margin: 0;
   font-size: clamp(1.65rem, 3.5vw, 2.1rem);
@@ -761,6 +779,7 @@ img {
 /* ---------- Footer ---------- */
 
 .site-footer {
+  width: 100%;
   max-width: 56rem;
   margin: 0 auto;
   padding: 1rem clamp(1rem, 3.5vw, 2rem) 2.5rem;
@@ -771,6 +790,12 @@ img {
   gap: 0.5rem 1.25rem;
   font-size: 0.88rem;
   color: var(--text-subtle);
+}
+
+.site-footer--wide {
+  max-width: 72rem;
+  padding: 1.15rem clamp(1.25rem, 5vw, 3.5rem) 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .footer-links {
@@ -856,6 +881,7 @@ img {
     padding: 0;
   }
 
+  .policy-card h1,
   .policy-card h2,
   .policy-card h3,
   .policy-card p,
